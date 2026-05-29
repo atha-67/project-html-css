@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restoran D'Chyken</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigasi */
+        .header {
+            background: linear-gradient(90deg,rgb(177, 6, 244), #f142bf, #01dbfc);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color:  linear-gradient(35deg,blueviolet,rgb(246, 4, 234));
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        .navbar{
+            background: linear-gradient(30deg, rgb(185, 2, 251), rgb(249, 4, 212), rgb(0, 195, 255));
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            height: 70px;
+        }
+        .navbar .nav-menu a::after{
+            content: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            transition: width 0.3s ease;
+        }
+        .navbar .nav-menu a:hover::after{
+            width: 100%;
+        }
+        .navbar .nav-menu a:hover{
+            color:rgb(128, 234, 240);
+            transform: translateY(-2px);
+        }
+        .navbar .nav-menu a.active{
+            color:rgb(111, 90, 172);
+        }
+        .navbar .nav-menu a.active::after{
+            width: 100%;
+            color: paleturquoise;
+        }
+        .navbar .nav-menu a.active:hover{
+            color: rgb(132, 217, 245);
+        }
+        
+        /* Konten Halaman */
+        .page {
+            display: none;
+            min-height: calc(100vh - 70px);
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .pae {
+            display: none;
+            min-height: calc(100vh - 70px);
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;   
+            background-image: url("coding kelas 7/Cuplikan layar 2026-04-16 154957.png");
+        }
+        .pag {
+            display: none;
+            min-height: calc(100vh - 70px);
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-image:url("coding kelas 7/Cuplikan layar 2026-04-30 161803.png") ;                    
+        }
+        .pager {
+            display: none;
+            min-height: calc(100vh - 70px);
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-image: url("coding kelas 7/Cuplikan layar 2026-04-30 160759.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .pager {
+            display: none;
+            min-height: calc(100vh - 70px);
+            padding: 30px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-image: url("coding kelas 7/tempat makan di atas air.png");
+        }
+        /* Aktifkan halaman sesuai hash di URL */
+        #home:target,
+        #tentang:target,
+        #menu:target,
+        #contact:target,
+        #login:target {
+            display: block;
+        }
+
+        /* Tampilkan home secara default */
+        .page:first-child {
+            display: block;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        /* Slider CSS Murni */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .slider {
+            width: 300%;
+            height: 100%;
+            display: flex;
+            animation: slide 15s infinite;
+        }
+
+        .slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-text {
+            position: absolute;
+            top: 50%;
+            left: 50px;
+            transform: translateY(-50%);
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .slide-text h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .slide-text p {
+            font-size: 20px;
+        }
+
+        /* Animasi Slider */
+        @keyframes slide {
+            0%, 30% { transform: translateX(0); }
+            33%, 63% { transform: translateX(-33.333%); }
+            66%, 96% { transform: translateX(-66.666%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Konten Halaman Lain */
+        .about-content, .menu-content, .contact-content, .login-content {
+            background: linear-gradient(6767deg,lightblue,cyan,blue);
+            padding: 30px;
+            border-radius: 10px;
+            line-height: 1.8;
+        } 
+
+        /* Form Login */
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(67deg,green,gold,blueviolet,pink);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #32cd32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition:  0.3s ease;
+        }
+
+        .btn:hover {
+            background: #28a745;
+        }
+        .active{
+            color: greenyellow;
+        }
+        .active:hover{
+            color: forestgreen;
+        }
+        @media (max-width:768px){
+            .navbar{
+                padding: 0 1rem;
+                height: 60px;
+            }
+            .navbar .logo{
+                font-size: 1.5rem;
+            }
+            .hamburger{
+                display: flex;
+            }
+            .navbar .nav-menu{
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 2px 20px rgba(255, 255, 255, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            #menu-toggle:checked ~ .nav-menu{
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .navbar .nav-menu li{
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+            .hero h1{
+                font-size: 2rem;
+            }
+            .hero p{
+                font-size: 1rem;
+            }
+        }
+        .navbar .logo{
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: rgb(97, 50, 205);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .navbar .nav-menu{
+            display: flex;
+            list-style: none;
+        }
+        .navbar .nav-menu li{
+            margin-left: 2rem;
+        }
+        .navbar .nav-menu a{
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        .navbar .nav-menu a::after{
+            content: none;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: url("coding kelas 7/Cuplikan layar 2026-04-16 160251.png");
+            transition: width 0.3s ease;
+        }
+        .navbar .nav-menu a:hover::after{
+            width: 100%;
+        }
+        .navbar .nav-menu a:hover{
+            color:rgb(128, 234, 240);
+            transform: translateY(-2px);
+        }
+        .navbar .nav-menu a.active{
+            color:rgb(111, 90, 172);
+        }
+        .navbar .nav-menu a.active::after{
+            width: 100%;
+            color: paleturquoise;
+        }
+        .navbar .nav-menu a.active:hover{
+            color: rgb(132, 217, 245);
+        }
+        .hamburger span{
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        #menu-toggle{
+            display: none;
+        }
+        #menu-toggle:checked ~ .hamburger span:nth-child(1){
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+        #menu-toggle:checked ~ .hamburger span:nth-child(2){
+            opacity: 0;
+        }
+        #menu-toggle:checked ~ .hamburger span:nth-child(3){
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+        .login-fom {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(67deg,rgb(248, 6, 236),gold,rgb(43, 226, 58),rgb(106, 211, 243));
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-grup {
+            margin-bottom: 20px;
+        }
+
+        .form-grup label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .form-grup input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .login-conten {
+            background: linear-gradient(6767deg,rgb(253, 5, 232),rgb(238, 255, 0),rgb(0, 255, 204));
+            padding: 30px;
+            border-radius: 10px;
+            line-height: 1.8;
+        } 
+        .product-container{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+        /* CARD */
+        .card{
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0, 0,0.1);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards;
+        }
+        /* STAGGER EFFECT */
+        .card:nth-child(1){animation-delay: 0.2s;}
+        .card:nth-child(2){animation-delay: 0.4s;}
+        .card:nth-child(3){animation-delay: 0.6s;}
+        .card:nth-child(4){animation-delay: 0.8s;}
+        /* IMAGE */
+        .image{
+            height: 180px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #ddd;
+        }
+        /* SHIMMER EFFECT */
+        .shimmer{
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255,255,255,0.5),
+                transparent
+            );
+            animation: shimmer 1.5s infinite;
+        }
+        /* BUTTON */
+        button{
+            background: #111;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover{
+            background: #ff4d4d;
+            transform: scale(1.1);
+        }
+        .card:hover{
+            transform: perspective(1000px) rotateY(8deg) scale(1.05);
+            transition: 0.4s;
+        }
+        @keyframes fadeUp{
+            to{
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        @keyframes shimmer{
+            100%{
+                left: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigasi -->
+    <nav class="navbar">
+            <a href="#" class="logo">Restoran D'Chyken</a>
+            <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#tentang">Tentang Kami</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#login">Login</a></li>
+                    <li><a href="#register">Register</a></li>
+                </ul>
+    </nav>
+
+    <!-- Konten Halaman -->
+    <main>
+        <!-- Halaman Home dengan Slider -->
+        <section id="home" class="page">
+            <div class="slider-container">
+                <div class="slider">
+                    <div class="slide">
+                        <img src="coding kelas 7/Ikan bakar.png" alt="Ikan Bakar">
+                        <div class="slide-text">
+                            <h2>Selamat Datang ke Restoran D'Chyken</h2>
+                            <p>Nikmati hidangan yang lezat dengan resep rahasia keluarga</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="coding kelas 7/pempek.png" alt="Pempek Khas Palembang">
+                        <div class="slide-text">
+                            <h2>Pempek Khas Palembang</h2>
+                            <p>Pempek ini langsung dimasak oleh orang Palembang asli</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="coding kelas 7/jajanan nusantara.png" alt="Jajanan Nusantara">
+                        <div class="slide-text">
+                            <h2>Aneka Jajanan Nusantara</h2>
+                            <p>Di sini banyak berbagai jenis makanan Nusantara</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman Tentang Kami -->
+        <section id="tentang" class="page">
+            <h2 class="page-title">Tentang Kami</h2>
+            <div class="about-content">
+                <p>Restoran D'Chyken didirikan sejak tahun 2020 dengan visi menyajikan hidangan ayam terbaik dengan kualitas bahan yang terjamin. Kami menggunakan resep turun-temurun yang dikembangkan agar sesuai dengan selera masyarakat Indonesia.</p>
+                <br>
+                <p>Selain menu utama ayam, kami juga menyediakan berbagai macam pelengkap dan minuman segar yang siap memanjakan lidah Anda. Lokasi kami strategis dan tempat makan yang nyaman, cocok untuk makan sendiri, bersama teman maupun keluarga.</p>
+            </div>
+        </section>
+
+        <!-- Halaman Menu -->
+        <section id="menu" class="pae">
+            <h2 class="page-title">Menu Kami</h2>
+            <div class="menu-content">
+                <header>
+        <h1 style="text-align: center;">Makanan Kami</h1>
+    </header>
+    <section class="product-container">
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/bebek serundeng.png" alt="Bebek Serundeng"></div>
+            <h3>Bebek Serundeng</h3>
+            <p class="price">Rp 40.000</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/bebek bakar.png" alt="Bebek Bakar"></div>
+            <h3>Bebek Bakar</h3>
+            <p class="price">Rp 44.500</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/ayam goreng.png" alt="Ayam Goreng"></div>
+            <h3>Ayam Goreng</h3>
+            <p class="price">Rp 29.000</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/ayam bakar  madu.png" alt="Ayam Bakar Madu"></div>
+            <h3>Ayam Bakar Madu</h3>
+            <p class="price">Rp 39.000</p>
+        </div>
+    </section>
+        <h1 style="text-align: center;">Minuman Kami</h1>
+    </header>
+    <section class="product-container">
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/esteh.png" alt="Bebek Serundeng"></div>
+            <h3>Es/Panas Teh Manis</h3>
+            <p class="price">Rp 10.000</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/es dawet.png" alt="Es Dawet"></div>
+            <h3>Es Dawet</h3>
+            <p class="price">Rp 13.200</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/es teler.png" alt="Es Teler"></div>
+            <h3>Es Teler</h3>
+            <p class="price">Rp 19.670</p>
+        </div>
+        <div class="card">
+            <div class="image shimmer"><img src="coding kelas 7/milodino saurus.png" alt="Milo Dinosaurus"></div>
+            <h3>Milo Dinosaurus</h3>
+            <p class="price">Rp 23.230</p>
+        </div>
+    </section>
+            </div>
+            </section>
+        <!-- Halaman Contact -->
+        <section id="contact" class="pag">
+            <h2 class="page-title">Hubungi Kami</h2>
+            <div class="contact-content">
+                <p><strong>Alamat:</strong> Jl. Pedri No. 123, Kota Palembang</p>
+                <p><strong>Telepon:</strong> 0812-3456-7890</p>
+                <p><strong>Email:</strong> info@dchyken.com</p>
+                <p><strong>Jam Buka:</strong> Setiap Hari 05.00 - 22.00 WIB</p>
+            </div>
+        </section>
+
+        <!-- Halaman Login -->
+        <section id="login" class="pager">
+            <div class="login-content">
+                <form class="login-form">
+                    <div class="form-group">
+            <h2>Login</h2>
+
+                        <label>Username</label>
+                        <input type="text" placeholder="Masukkan Username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Masukkan Password">
+                    </div>
+                        <button type="submit" class="btn">Masuk</button>
+                </form>
+            </div>
+        </section>
+        <section id="register" class="ager">
+            <div class="login-conten">
+                <form class="login-fom">
+                    <div class="form-grup">
+                    <h2>Register</h2>
+                        <label>Username</label>
+                        <input type="text" placeholder="Masukkan Username">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Masukkan Password">
+                    </div>
+                    <button type="submit" id="lo" class="btn">Login</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
